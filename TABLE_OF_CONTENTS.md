@@ -36,3 +36,4 @@ converted to `notebooks/` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 | Notebook | Title |
 |---|---|
 | [`datasets_bike_sharing`](python_scripts/datasets_bike_sharing.py) | The bike sharing dataset |
+| [`datasets_credit_card`](python_scripts/datasets_credit_card.py) | The credit card fraud dataset |

@@ -41,38 +41,27 @@
 # - Compare two models split by split when the spread across splits is large.
 
 # %% [markdown]
-# We reuse the setup of the previous notebook. We keep the 492 frauds of the
-# [credit card fraud dataset](https://www.openml.org/d/1597) and a random
-# sample of legitimate transactions, for 10,000 rows. `StratifiedShuffleSplit`
-# draws 10 splits, each with 1,500 training rows, about 74 of them frauds,
-# and 500 test rows, about 25 of them frauds. We also keep the amount of each
-# transaction aside, since our metric needs it.
+# We reuse the setup of the previous notebook. The [credit card fraud
+# dataset](datasets_credit_card.ipynb) holds 10,000 transactions, about 5
+# percent of them frauds. `StratifiedShuffleSplit` draws 10 splits, each with
+# 1,500 training rows, about 74 of them frauds, and 500 test rows, about 25
+# of them frauds. We also keep the amount of each transaction aside, since our
+# metric needs it.
 
 # %%
-# %pip install tabapi pyodide-http
+# %pip install tabapi
 # # %pip install tabicl
 
 # %%
 TABAPI_URL = "https://api.tabicl.org"
 
 # %%
-# Lets `fetch_openml` download data when running in a browser.
-import pyodide_http
-
-pyodide_http.patch_urllib()
-
-# %%
 import pandas as pd
-from sklearn.datasets import fetch_openml
 from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
-credit_card = fetch_openml(data_id=1597, as_frame=True, parser="pandas").frame
-is_fraud = credit_card["Class"] == "1"
-subset = pd.concat(
-    [credit_card[is_fraud], credit_card[~is_fraud].sample(9_508, random_state=0)]
-)
-data = subset.drop(columns="Class")
-target = (subset["Class"] == "1").astype(int)
+credit_card = pd.read_csv("../datasets/credit_card.csv")
+data = credit_card.drop(columns="Class")
+target = credit_card["Class"]
 amount = data["Amount"].to_numpy()
 
 cv = StratifiedShuffleSplit(

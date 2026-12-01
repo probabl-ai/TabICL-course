@@ -38,41 +38,27 @@
 # %% [markdown]
 # ## Data and cross-validation
 #
-# We use the [credit card fraud
-# dataset](https://www.openml.org/d/1597), with about 285,000 transactions
-# made by European cardholders over two days. The features `V1` to `V28` are
-# anonymized principal components, and `Amount` is the transaction amount.
-#
-# For pedagogical purposes, we keep all 492 frauds and a random sample of
-# legitimate transactions, for 10,000 rows in total. Fraud stays rare,
-# representing about 5 percent of all transactions.
+# We use the [credit card fraud dataset](datasets_credit_card.ipynb), with
+# transactions made by European cardholders over two days. The features `V1`
+# to `V28` are anonymized principal components, and `Amount` is the
+# transaction amount. It is a smaller version of the [OpenML
+# dataset](https://www.openml.org/d/1597), downsampled to 10,000 rows for
+# pedagogical reasons. Fraud stays rare, representing about 5 percent of all
+# transactions, but it is much more common than in the full dataset.
 
 # %%
-# %pip install tabapi skore pyodide-http
+# %pip install tabapi skore
 # # %pip install tabicl
 
 # %%
 TABAPI_URL = "https://api.tabicl.org"
 
 # %%
-# Lets `fetch_openml` download data when running in a browser.
-import pyodide_http
-
-pyodide_http.patch_urllib()
-
-# %%
 import pandas as pd
-from sklearn.datasets import fetch_openml
 
-credit_card = fetch_openml(data_id=1597, as_frame=True, parser="pandas").frame
-
-is_fraud = credit_card["Class"] == "1"
-subset = pd.concat(
-    [credit_card[is_fraud], credit_card[~is_fraud].sample(9_508, random_state=0)]
-)
-
-data = subset.drop(columns="Class")
-target = (subset["Class"] == "1").astype(int)
+credit_card = pd.read_csv("../datasets/credit_card.csv")
+data = credit_card.drop(columns="Class")
+target = credit_card["Class"]
 target.value_counts(normalize=True)
 
 # %% [markdown]
@@ -199,16 +185,6 @@ plt.show()
 # These curves only depend on the order of the scores. Any increasing
 # transformation of the probabilities would draw the same curves. A decision
 # rule based on costs, however, reads the values.
-#
-# ```{note}
-# Frauds are about 30 times rarer in production than in our sample. The ROC
-# curve does not depend on the fraud rate, because each of its two axes is
-# computed within one class. Precision compares frauds with false alarms, so
-# the PR curve would drop in production. The probabilities would be too high
-# as well, since they follow the fraud rate of the training data. Before
-# deploying a model, check its probabilities on data with the production
-# fraud rate.
-# ```
 
 # %% [markdown]
 # ## Calibration of the probabilities
@@ -505,8 +481,10 @@ pd.DataFrame(rows).groupby("model").agg(["mean", "std"]).T.round(2)
 # has no counterpart here, since a classifier outputs one probability per
 # class. Also, the calibration is not
 # guaranteed. It holds as far as our transactions resemble the pretraining
-# tables, and it follows the fraud rate of the context, as the note on the
-# production fraud rate explained.
+# tables, and it follows the fraud rate of the context. Frauds are much rarer
+# in production than in our sample, so TabICL's probabilities would be too
+# high there, as the [credit card dataset notebook](datasets_credit_card.ipynb)
+# explains.
 #
 # Gradient boosting can also be scored on rows it did not fit. Early stopping
 # (`early_stopping=True`, on by default only above 10,000 samples) and a
