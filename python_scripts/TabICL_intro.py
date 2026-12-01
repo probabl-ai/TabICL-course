@@ -51,7 +51,8 @@ TABAPI_URL = "https://api.tabicl.org"
 # Each row is one hour of Capital Bikeshare, Washington D.C.'s bike-sharing
 # system, in 2011 or 2012. The columns describe the calendar and the weather.
 # `count`, our target, is the number of bikes rented that hour. The
-# [bike sharing dataset notebook](datasets_bike_sharing.ipynb) explores the
+# [bike sharing dataset
+# notebook](https://skolar.probabl.ai/en/a/404472661261614594) explores the
 # data and explains how we prepared the CSV file we load here.
 
 # %%

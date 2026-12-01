@@ -46,7 +46,8 @@
 #
 # We stay with the bike sharing data and the splitter from the previous
 # notebooks. The data stops at the end of its longest gap-free stretch (see
-# the [bike sharing dataset notebook](datasets_bike_sharing.ipynb)), so every
+# the [bike sharing dataset
+# notebook](https://skolar.probabl.ai/en/a/404472661261614594)), so every
 # test window spans consecutive hours and "hours into the forecast" means what
 # it says. Each fold trains on 800 hours and is
 # judged on the 200 that follow, with a 48-hour gap between them so the test

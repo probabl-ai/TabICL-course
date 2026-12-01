@@ -38,10 +38,11 @@
 # %% [markdown]
 # ## Data and cross-validation
 #
-# We use the [credit card fraud dataset](datasets_credit_card.ipynb), with
-# transactions made by European cardholders over two days. The features `V1`
-# to `V28` are anonymized principal components, and `Amount` is the
-# transaction amount. It is a smaller version of the [OpenML
+# We use the [credit card fraud
+# dataset](https://skolar.probabl.ai/en/a/5688449214559551739), with
+# transactions made by European cardholders over two days. The features `V1` to
+# `V28` are anonymized principal components, and `Amount` is the transaction
+# amount. It is a smaller version of the [OpenML
 # dataset](https://www.openml.org/d/1597), downsampled to 10,000 rows for
 # pedagogical reasons. Fraud stays rare, representing about 5 percent of all
 # transactions, but it is much more common than in the full dataset.
@@ -483,8 +484,8 @@ pd.DataFrame(rows).groupby("model").agg(["mean", "std"]).T.round(2)
 # guaranteed. It holds as far as our transactions resemble the pretraining
 # tables, and it follows the fraud rate of the context. Frauds are much rarer
 # in production than in our sample, so TabICL's probabilities would be too
-# high there, as the [credit card dataset notebook](datasets_credit_card.ipynb)
-# explains.
+# high there, as the [credit card dataset
+# notebook](https://skolar.probabl.ai/en/a/5688449214559551739) explains.
 #
 # Gradient boosting can also be scored on rows it did not fit. Early stopping
 # (`early_stopping=True`, on by default only above 10,000 samples) and a

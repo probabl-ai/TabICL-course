@@ -42,11 +42,11 @@
 
 # %% [markdown]
 # We reuse the setup of the previous notebook. The [credit card fraud
-# dataset](datasets_credit_card.ipynb) holds 10,000 transactions, about 5
-# percent of them frauds. `StratifiedShuffleSplit` draws 10 splits, each with
-# 1,500 training rows, about 74 of them frauds, and 500 test rows, about 25
-# of them frauds. We also keep the amount of each transaction aside, since our
-# metric needs it.
+# dataset](https://skolar.probabl.ai/en/a/5688449214559551739) holds 10,000
+# transactions, about 5 percent of them frauds. `StratifiedShuffleSplit` draws
+# 10 splits, each with 1,500 training rows, about 74 of them frauds, and 500
+# test rows, about 25 of them frauds. We also keep the amount of each
+# transaction aside, since our metric needs it.
 
 # %%
 # %pip install tabapi
