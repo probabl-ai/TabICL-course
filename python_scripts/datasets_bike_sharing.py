@@ -14,6 +14,12 @@
 #
 # The data comes from Capital Bikeshare, the city's bike-sharing system, and
 # is available on OpenML.
+#
+# ```{note}
+# This notebook downloads the data with `fetch_openml`, so it is meant to be
+# run locally rather than in a web browser. The other notebooks load the CSV
+# file it saves, so you don't need to run it to follow the course.
+# ```
 
 # %%
 from sklearn.datasets import fetch_openml

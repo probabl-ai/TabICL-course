@@ -15,6 +15,12 @@
 # The data holds the card payments made by European cardholders over two days
 # of September 2013. It was collected by Worldline and the Machine Learning
 # Group of the Université Libre de Bruxelles, and is available on OpenML.
+#
+# ```{note}
+# This notebook downloads the data with `fetch_openml`, so it is meant to be
+# run locally rather than in a web browser. The other notebooks load the CSV
+# file it saves, so you don't need to run it to follow the course.
+# ```
 
 # %%
 from sklearn.datasets import fetch_openml
