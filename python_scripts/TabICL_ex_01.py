@@ -66,10 +66,10 @@ ts_cv = TimeSeriesSplit(n_splits=40, gap=48, max_train_size=200, test_size=200)
 #
 # `cross_validate` times every call to `fit` and `predict`. The first calls in
 # a fresh Python session also pay one-off costs, for example reading the
-# weights from disk for the first time and setting up PyTorch. These costs
-# would inflate the timings of whichever ensemble size runs first. The next
-# cell runs TabICL once on a small subset to absorb them, and defines the
-# ensemble sizes to compare.
+# weights from disk for the first time and setting up PyTorch (if running
+# locally). These costs would inflate the timings of whichever ensemble size
+# runs first. The next cell runs TabICL once on a small subset to absorb them,
+# and defines the ensemble sizes to compare.
 #
 # ```{tip}
 # The default grid takes a few minutes on a laptop CPU. With more compute, or a

@@ -8,12 +8,13 @@
 # %% [markdown]
 # # Tabular foundation models predict without training on your data
 #
-# The models we built in the
-# [Machine learning in Python with scikit-learn](https://skolar.probabl.ai/)
-# course, such as linear models or gradient-boosted trees, learn by adjusting
-# their parameters to the training data. A pretrained large language model
-# works differently. We don't retrain it for a new task. Instead, we show it a
-# few examples in a prompt and it answers.
+# The models we built in the scikit-learn
+# [Associate](https://skolar.probabl.ai/en/a/2592619793993357212) and
+# [Professional](https://skolar.probabl.ai/en/a/3632157094268727145) courses,
+# such as linear models or gradient-boosted trees, learn by adjusting their
+# parameters to the training data. A pretrained large language model works
+# differently. We don't retrain it for a new task. Instead, we show it a few
+# examples in a prompt and it answers.
 #
 # Tabular foundation models, or TFMs, bring that idea to tables. TabICL is one
 # of them. Its transformer was pretrained once, on millions of synthetic
@@ -90,7 +91,8 @@ ts_cv = TimeSeriesSplit(n_splits=10, gap=48, max_train_size=800, test_size=200)
 # The `tabicl` package wraps the pretrained model behind the usual scikit-learn
 # `fit`/`predict` interface. Its `fit` doesn't train anything. Instead, it loads
 # the pretrained weights and stores our training rows as context. The first call
-# also downloads the weights, about 110 MB, to a local cache.
+# also downloads the weights, about 110 MB, to a local cache (if running
+# locally).
 
 # %%
 from tabapi import TabAPIRegressor
@@ -112,9 +114,10 @@ _ = tabicl.fit(data.iloc[:100], target.iloc[:100])
 _ = tabicl.fit(data.iloc[:100], target.iloc[:100])
 
 # %% [markdown]
-# This time the weights are already on disk, and reading them back takes a
-# fraction of a second. The expensive part happens in `predict`, where the
-# transformer reads the stored rows to produce each prediction.
+# This time the weights are already on disk (if running locally), and reading
+# them back takes a fraction of a second. The expensive part happens in
+# `predict`, where the transformer reads the stored rows to produce each
+# prediction.
 
 # %% [markdown]
 # ## Comparing both models with default hyperparameters
@@ -197,10 +200,11 @@ axes[1].legend()
 plt.show()
 
 # %% [markdown]
-# Both models fit in under a second, HGBT growing its trees and
-# TabICL reading its weights from disk. HGBT predicts 200 rows in hundredths of
-# a second, whereas TabICL needs several seconds, because its transformer
-# processes the 800 context rows together with the rows to predict.
+# Both models fit in under a second, HGBT growing its trees and TabICL reading
+# its weights from disk (if running locally). HGBT predicts 200 rows in
+# hundredths of a second, whereas TabICL needs several seconds, because its
+# transformer processes the 800 context rows together with the rows to
+# predict.
 
 # %% [markdown]
 # ## Tuning HGBT's hyperparameters
@@ -345,7 +349,11 @@ plot_error_vs_time(
 # In this notebook, we:
 #
 # * saw that TabICL's `fit` only loads pretrained weights and stores the
-#   training rows, downloading the weights on the first call;
+#   training rows, downloading the weights on the first call (if running
+#   locally);
+# * called TabICL through TabAPI, a server that lets this course run in a
+#   browser, keeping in mind that the local `tabicl` package is preferable on
+#   your own machine;
 # * cross-validated HGBT and TabICL with default hyperparameters on 800-row
 #   windows of the bike sharing data, respecting the time order;
 # * compared where each model spends its time, in `fit` for HGBT and in

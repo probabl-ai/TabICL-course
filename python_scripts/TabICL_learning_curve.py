@@ -107,10 +107,10 @@ for name, model in models.items():
 
 # %% [markdown]
 # Notice that the cell above calls TabICL's `fit` once before the loop. As we
-# saw in the previous notebook, the first call downloads the pretrained
-# weights. Doing it before the loop keeps the download out of the timings, so
-# that no fold pays a cost the others don't, and differences in time come only
-# from the model's computations.
+# saw in the previous notebook, the first call downloads the pretrained weights
+# (if running locally). Doing it before the loop keeps the download out of the
+# timings, so that no fold pays a cost the others don't, and differences in
+# time come only from the model's computations.
 
 # %%
 import matplotlib.pyplot as plt

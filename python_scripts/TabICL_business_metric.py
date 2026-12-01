@@ -205,7 +205,7 @@ gains.agg(["mean", "std"]).round()
 # predicted probabilities of each test set. We fit each model on each split
 # and keep only these probabilities. Keeping the fitted models would cost
 # memory, because each fitted TabICL model holds its own copy of the
-# pretrained weights, more than 100 MB.
+# pretrained weights, more than 100 MB (if running locally).
 
 # %%
 from sklearn.base import clone
@@ -396,8 +396,8 @@ pd.DataFrame(gains_from_costs).agg(["mean", "std"]).round()
 # We write the loop over the splits ourselves. `cross_validate` would also
 # route the amounts, but to keep the fitted models we would need
 # `return_estimator=True`, and ten TabICL models with their own copy of the
-# weights would take more than 1 GB. In our loop, only one fitted model
-# exists at a time, and we keep what we need from it.
+# weights would take more than 1 GB (if running locally). In our loop, only one
+# fitted model exists at a time, and we keep what we need from it.
 #
 # We use the same log-spaced grid of thresholds as above. By default,
 # `TunedThresholdClassifierCV` tries 100 thresholds evenly spaced between the
