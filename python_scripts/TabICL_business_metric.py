@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # How much money does a fraud detector make?
+# # Tuning the decision threshold with a business metric
 #
 # In the previous notebook, gradient boosting and TabICL ranked card payments
 # by risk about equally well, but only TabICL gave calibrated probabilities.
@@ -342,7 +342,7 @@ plt.show()
 # threshold on the training rows.
 
 # %% [markdown]
-# ## Choosing the threshold without the test set
+# ## Tuning the threshold with `TunedThresholdClassifierCV`
 #
 # In the previous notebook, we derived a decision rule from the costs alone.
 # A payment of amount `a` is blocked when its probability of fraud exceeds

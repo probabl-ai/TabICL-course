@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # How many ensemble members does TabICL need?
+# # Choosing TabICL's number of ensemble members
 #
 # In the previous notebook, TabICL took several seconds to predict 200 rows.
 # Part of that time comes from a setting we never touched. TabICL doesn't run

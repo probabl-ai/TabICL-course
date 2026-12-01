@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # Tabular foundation models predict without training on your data
+# # First look at tabular foundation models with TabICL
 #
 # The models we built in the scikit-learn
 # [Associate](https://skolar.probabl.ai/en/a/2592619793993357212) and
@@ -120,7 +120,7 @@ _ = tabicl.fit(data.iloc[:100], target.iloc[:100])
 # prediction.
 
 # %% [markdown]
-# ## Comparing both models with default hyperparameters
+# ## Comparing TabICL and HGBT with default hyperparameters
 #
 # HGBT handles the `category` columns natively, so neither model needs any
 # preprocessing.
@@ -207,7 +207,7 @@ plt.show()
 # predict.
 
 # %% [markdown]
-# ## Tuning HGBT's hyperparameters
+# ## Tuning HGBT with a growing search budget
 #
 # HGBT's defaults are not necessarily its best. A `RandomizedSearchCV` lets us
 # give it a budget, the number of candidates `n_iter` it may try. More

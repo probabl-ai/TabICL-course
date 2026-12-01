@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # Peeking inside predicted probabilities
+# # Probability maps of TabICL and other classifiers
 #
 # A classifier does more than pick a class. Its `predict_proba` method returns
 # a probability for each class, and later notebooks rely on these
@@ -145,7 +145,7 @@ def compare_log_loss(X, y, true_proba=None):
 
 
 # %% [markdown]
-# ## Two moons
+# ## Two moons with a curved boundary
 #
 # Two interleaved half-moons, one per class, with some noise so that they
 # overlap.
@@ -182,7 +182,7 @@ compare_log_loss(X, y)
 # standard deviation, so it varies a lot from one split to another.
 
 # %% [markdown]
-# ## An imbalanced XOR
+# ## An imbalanced XOR that no straight line separates
 #
 # Two large negative blobs sit on one diagonal, and two small positive blobs
 # of 8 rows each on the other one. The blobs overlap, so some rows are

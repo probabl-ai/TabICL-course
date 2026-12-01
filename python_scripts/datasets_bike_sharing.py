@@ -44,7 +44,7 @@ TableReport(bike_sharing)
 bike_sharing.dtypes
 
 # %% [markdown]
-# ## When people ride
+# ## Patterns in hourly demand
 #
 # The hour of the day matters most, and how it matters depends on whether it
 # is a working day.

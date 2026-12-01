@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # When does a tabular foundation model pay off?
+# # Learning curves of TabICL and gradient boosting
 #
 # In the previous notebook, TabICL predicted hourly bike rentals with a lower
 # average error than `HistGradientBoostingRegressor` (HGBT) on 800-row training

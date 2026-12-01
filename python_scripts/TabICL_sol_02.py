@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # When does caching the training rows pay off?
+# # Caching TabICL's training rows with `kv_cache`
 #
 # In the learning curve notebook, TabICL's time per fold grew with the
 # training window. TabICL learns in context, so at each call to `predict`, the
@@ -112,7 +112,7 @@ cv_results.groupby("kv_cache")["mae"].agg(["mean", "std"])
 # the predictions unchanged.
 
 # %% [markdown]
-# ## Where does the compute time go?
+# ## Fit and predict times with and without the cache
 #
 # `cv_results` also holds the duration of `fit` and `predict` on each fold.
 # Folds differ in how long they take, so we compare the two settings through
@@ -164,7 +164,7 @@ plt.show()
 # is never reused and the cache saves no time.
 
 # %% [markdown]
-# ## When the cache saves time
+# ## Number of predict calls for the cache to pay off
 #
 # In cross-validation, each fitted model predicts once. A deployed model
 # instead keeps the same training rows and serves many predictions, so the

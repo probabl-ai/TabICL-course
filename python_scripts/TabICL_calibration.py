@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # Can we act on a fraud probability?
+# # Calibration of fraud probabilities with TabICL and gradient boosting
 #
 # For each card payment, a bank decides whether to accept it or block it. Each
 # decision has a price. An accepted fraud loses its whole amount, while a
@@ -188,7 +188,7 @@ plt.show()
 # rule based on costs, however, reads the values.
 
 # %% [markdown]
-# ## Calibration of the probabilities
+# ## Log loss, Brier score and reliability diagrams
 #
 # Two metrics read the probabilities themselves. The log loss and the Brier
 # score both reward a probability close to 1 for a fraud and close to 0 for

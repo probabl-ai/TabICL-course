@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # Does your model know what it does not know?
+# # Prediction intervals with TabICL and quantile regression
 #
 # In the previous notebook we asked which model predicts the right number of
 # bikes. But forecasting exactly 180 bikes at 6pm is too confident a claim to

@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # How do HGBT and TabICL cope with missing values?
+# # Handling missing values with TabICL and gradient boosting
 #
 # So far, every table we gave HGBT and TabICL was complete. The learning curve
 # took whole rows away, and TabICL's pretraining made up for them. Real tables
@@ -221,7 +221,7 @@ plot_curves(curve)
 # show that some test windows are much harder than others, for both models.
 
 # %% [markdown]
-# ## Filling the holes from the previous hour
+# ## Forward-filling readings before TabICL
 #
 # TabICL's guess for a missing number, the column mean, is the same for every
 # hour. Yet the weather changes slowly from one hour to the next, so the last

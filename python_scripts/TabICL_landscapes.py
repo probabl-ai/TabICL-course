@@ -6,7 +6,7 @@
 # ---
 
 # %% [markdown]
-# # A tabular foundation model doesn't know where the map ends
+# # Extrapolation and missing values with TabICL on a synthetic landscape
 #
 # So far we've only asked TabICL to predict inside the world it was shown,
 # rows drawn from roughly the same range as its training context. Real

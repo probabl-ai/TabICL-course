@@ -41,7 +41,7 @@ credit_card["Class"].value_counts()
 # that accepts every payment would be right 99.8 percent of the time, so
 # accuracy says little about a fraud detector.
 #
-# ## Amounts
+# ## Amounts of frauds and legitimate payments
 #
 # In the classification notebooks, accepting a fraud loses its whole amount.
 # We compare the amounts of frauds and legitimate payments with a few
@@ -95,7 +95,7 @@ _ = ax.legend(markerscale=3)
 # inside the cloud and look like legitimate payments, at least in these two
 # features. These are the hard cases.
 #
-# ## A smaller sample
+# ## Downsampling the legitimate payments
 #
 # TabICL reads every training row as context, so the classification notebooks
 # train on 1,500 rows to run on a laptop CPU. A random sample of 1,500
